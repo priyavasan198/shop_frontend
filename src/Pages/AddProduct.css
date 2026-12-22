@@ -1,0 +1,17 @@
+form {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.textField {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.buttonTextField {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+}

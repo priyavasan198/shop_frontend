@@ -41,7 +41,7 @@ const PlaceOrder = () => {
       totalAmount: totalAmount
     };
 
-    axios.post('http://localhost:5000/placeOrder', orderData)
+    axios.post('https://shop-backend-p1s8.onrender.com/placeOrder', orderData)
       .then(() => {
         alert('Order placed successfully!');
         navigate('/profile');

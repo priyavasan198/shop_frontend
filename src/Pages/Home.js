@@ -11,12 +11,12 @@ const Home = ({ addToCart, addToWishlist }) => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    axios.get('http://localhost:5000/getProducts')
+    axios.get('https://shop-backend-p1s8.onrender.com/getProducts')
       .then((res) => setProducts(res.data));
   }, []);
 
   const handleDelete = (id) => {
-    axios.delete(`http://localhost:5000/deleteProduct/${id}`)
+    axios.delete(`https://shop-backend-p1s8.onrender.com/deleteProduct/${id}`)
       .then(() => setProducts(products.filter((item) => item._id !== id)));
   };
 
@@ -92,31 +92,23 @@ const Home = ({ addToCart, addToWishlist }) => {
                   <button
                     onClick={() => addToCart(item)}
                     style={{ flex: 1, background: 'black', color: 'white', padding: '8px', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
-                  >
-                    Add to Bag
-                  </button>
+                  >Add to Bag</button>
                   <button
                     onClick={() => addToWishlist(item)}
                     style={{ padding: '8px 10px', border: '1px solid #ccc', borderRadius: '4px', cursor: 'pointer', background: 'white' }}
-                  >
-                    ♥
-                  </button>
+                  >♥</button>
                 </div>
               ) : (
                 <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
                   <button
                     onClick={() => navigate('/add-product', { state: { editProduct: item } })}
                     style={{ flex: 1, padding: '8px', background: '#1976d2', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
-                  >
-                    Update
-                  </button>
+                  >Update</button>
                   <button
                     className="delete-btn"
                     onClick={() => handleDelete(item._id)}
                     style={{ flex: 1, marginTop: 0 }}
-                  >
-                    Delete
-                  </button>
+                  >Delete</button>
                 </div>
               )}
             </div>
@@ -126,5 +118,4 @@ const Home = ({ addToCart, addToWishlist }) => {
     </div>
   );
 };
-
 export default Home;

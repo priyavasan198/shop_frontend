@@ -10,7 +10,7 @@ const Profile = () => {
 
   useEffect(() => {
     if (userEmail) {
-      axios.get(`http://localhost:5000/getOrders/${userEmail}`)
+      axios.get(`https://shop-backend-p1s8.onrender.com/getOrders/${userEmail}`)
         .then((res) => setOrders(res.data));
     }
   }, [userEmail]);
@@ -22,7 +22,7 @@ const Profile = () => {
   };
 
   const handleCancelOrder = (orderId) => {
-    axios.delete(`http://localhost:5000/cancelOrder/${orderId}`)
+    axios.delete(`https://shop-backend-p1s8.onrender.com/cancelOrder/${orderId}`)
       .then(() => {
         alert('Order cancelled successfully!');
         setOrders(orders.filter((order) => order._id !== orderId));

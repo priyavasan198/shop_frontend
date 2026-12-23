@@ -22,15 +22,11 @@ const Wishlist = ({ wishlist, setWishlist, addToCart }) => {
                 <button
                   onClick={() => { addToCart(item); removeFromWishlist(item._id); }}
                   style={{ flex: 1, background: 'black', color: 'white', padding: '8px', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
-                >
-                  Move to Bag
-                </button>
+                >Move to Bag</button>
                 <button
                   onClick={() => removeFromWishlist(item._id)}
                   style={{ padding: '8px', border: '1px solid #ccc', borderRadius: '4px', cursor: 'pointer' }}
-                >
-                  Remove
-                </button>
+                >Remove</button>
               </div>
             </div>
           ))}
@@ -39,5 +35,4 @@ const Wishlist = ({ wishlist, setWishlist, addToCart }) => {
     </div>
   );
 };
-
 export default Wishlist;

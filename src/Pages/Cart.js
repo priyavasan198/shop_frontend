@@ -35,7 +35,7 @@ const Cart = ({ cart, setCart }) => {
       totalAmount: totalAmount
     };
 
-    axios.post('http://localhost:5000/placeOrder', orderData)
+    axios.post('https://shop-backend-p1s8.onrender.com/placeOrder', orderData)
       .then(() => {
         alert('Order placed successfully!');
         setCart([]);
@@ -63,11 +63,9 @@ const Cart = ({ cart, setCart }) => {
               </div>
             ))}
           </div>
-
-          <form
+        <form
             onSubmit={handlePlaceOrder}
-            style={{ marginTop: '30px', padding: '20px', border: '1px solid #ddd', borderRadius: '8px', maxWidth: '450px', background: 'white', display: 'flex', flexDirection: 'column', gap: '12px' }}
-          >
+            style={{ marginTop: '30px', padding: '20px', border: '1px solid #ddd', borderRadius: '8px', maxWidth: '450px', background: 'white', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <h3>Delivery Details</h3>
             <input
               type="text"
@@ -83,16 +81,14 @@ const Cart = ({ cart, setCart }) => {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               required
-              style={{ padding: '10px', border: '1px solid #ccc', borderRadius: '4px' }}
-            />
+              style={{ padding: '10px', border: '1px solid #ccc', borderRadius: '4px' }}/>
             <textarea
               placeholder="Delivery Address (House No, Street, City, Pincode)"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               rows="3"
               required
-              style={{ padding: '10px', border: '1px solid #ccc', borderRadius: '4px' }}
-            />
+              style={{ padding: '10px', border: '1px solid #ccc', borderRadius: '4px' }}/>
 
             <h3>Total Amount: ₹{totalAmount}</h3>
             <button
@@ -107,5 +103,4 @@ const Cart = ({ cart, setCart }) => {
     </div>
   );
 };
-
 export default Cart;

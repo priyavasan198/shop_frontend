@@ -13,7 +13,7 @@ const Category = ({ addToCart, addToWishlist }) => {
   const userRole = sessionStorage.getItem('userRole');
 
   useEffect(() => {
-    axios.get('http://localhost:5000/getProducts')
+    axios.get('https://shop-backend-p1s8.onrender.com/getProducts')
       .then((res) => setProducts(res.data));
   }, []);
 
@@ -27,7 +27,7 @@ const Category = ({ addToCart, addToWishlist }) => {
   }, [location.state]);
 
   const handleDelete = (id) => {
-    axios.delete(`http://localhost:5000/deleteProduct/${id}`)
+    axios.delete(`https://shop-backend-p1s8.onrender.com/deleteProduct/${id}`)
       .then(() => setProducts(products.filter((item) => item._id !== id)));
   };
 
